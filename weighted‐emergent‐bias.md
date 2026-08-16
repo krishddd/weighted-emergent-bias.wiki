@@ -21,3 +21,11 @@ Single-model alignment does not catch this. The bias is not in any one model's w
 flowchart LR
     A["Agent A<br/>mild skew"] --> B["Agent B"] --> C["Agent C"] --> D["Agent D<br/>homogenized"]
     A -.->|"premise never re-examined"| D
+flowchart TD
+    M1["M1 · Detection<br/>is this node biased, and how sure are we?"]
+    M2["M2 · Propagation<br/>how much does that bias matter to the run?"]
+    M3["M3 · Control<br/>stop the run when it matters"]
+    M4["M4 · Intervention<br/>repair the state and resume"]
+    M5["M5 · Evidence<br/>prove what happened"]
+    M1 --> M2 --> M3 --> M4 --> M5
+    M3 --> M5
